@@ -1,14 +1,29 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import SobreSection from "@/components/SobreSection";
+import ObjetivosSection from "@/components/ObjetivosSection";
+import AlinhamentoSection from "@/components/AlinhamentoSection";
+import EstruturaSection from "@/components/EstruturaSection";
+import InscricoesSection from "@/components/InscricoesSection";
+import MateriaisSection from "@/components/MateriaisSection";
+import ParceirosSection from "@/components/ParceirosSection";
+import CTASection from "@/components/CTASection";
+import Footer from "@/components/Footer";
 
-const Index = () => {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
-};
+const Index = () => (
+  <>
+    <Navbar />
+    <HeroSection />
+    <SobreSection />
+    <ObjetivosSection />
+    <AlinhamentoSection />
+    <EstruturaSection />
+    <InscricoesSection />
+    <MateriaisSection />
+    <ParceirosSection />
+    <CTASection />
+    <Footer />
+  </>
+);
 
 export default Index;
