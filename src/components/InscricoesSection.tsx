@@ -1,63 +1,68 @@
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-
-// Easy to update — just add/remove rows here
-const participants = [
-  { nome: "Maria Silva", instituicao: "UFRN", status: "Confirmado" },
-  { nome: "João Oliveira", instituicao: "IFRN", status: "Pendente" },
-  { nome: "Ana Souza", instituicao: "IFPB", status: "Confirmado" },
-  { nome: "Carlos Lima", instituicao: "UFRN", status: "Em análise" },
-];
-
-const statusColor: Record<string, string> = {
-  Confirmado: "bg-secondary text-secondary-foreground",
-  Pendente: "bg-muted text-muted-foreground",
-  "Em análise": "bg-primary/10 text-primary",
-};
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Calendar, Users, CheckCircle } from "lucide-react";
 
 const InscricoesSection = () => (
   <section id="inscricoes" className="section-spacing bg-card">
     <div className="container-page">
-      <h2 className="mb-12 text-center text-3xl font-bold text-foreground">
-        Inscrições Aceitas
+      <h2 className="mb-6 text-center text-3xl font-bold text-foreground">
+        Inscreva-se no Curso
       </h2>
 
-      <div className="overflow-x-auto rounded-xl border border-border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="font-semibold">Nome</TableHead>
-              <TableHead className="font-semibold">Instituição</TableHead>
-              <TableHead className="font-semibold">Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {participants.map((p, i) => (
-              <TableRow key={i}>
-                <TableCell className="font-medium">{p.nome}</TableCell>
-                <TableCell>{p.instituicao}</TableCell>
-                <TableCell>
-                  <Badge className={statusColor[p.status] ?? ""}>
-                    {p.status}
-                  </Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+      <p className="mx-auto mb-12 max-w-3xl text-center text-lg text-muted-foreground">
+        Professores do ensino médio e estudantes de licenciatura interessados em
+        integrar biologia e computação em suas práticas pedagógicas podem se
+        inscrever para participar da formação.
+      </p>
+
+      <div className="mb-12 flex flex-col items-center gap-4">
+        <Button size="lg" className="h-14 px-12 text-lg" asChild>
+          <a
+            href="https://forms.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Realizar inscrição
+          </a>
+        </Button>
+        <p className="text-sm text-muted-foreground">
+          As inscrições são realizadas por meio de formulário online.
+        </p>
       </div>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
-        A lista de participantes selecionados será divulgada após a avaliação das
-        inscrições.
-      </p>
+      <div className="grid gap-6 md:grid-cols-3">
+        <Card>
+          <CardContent className="flex flex-col items-center gap-3 pt-6">
+            <Users className="h-10 w-10 text-primary" />
+            <h3 className="text-center font-semibold">Número de vagas</h3>
+            <p className="text-center text-sm text-muted-foreground">
+              30 vagas disponíveis
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="flex flex-col items-center gap-3 pt-6">
+            <Calendar className="h-10 w-10 text-primary" />
+            <h3 className="text-center font-semibold">Período de inscrição</h3>
+            <p className="text-center text-sm text-muted-foreground">
+              15 de março a 15 de abril
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="flex flex-col items-center gap-3 pt-6">
+            <CheckCircle className="h-10 w-10 text-primary" />
+            <h3 className="text-center font-semibold">
+              Divulgação dos selecionados
+            </h3>
+            <p className="text-center text-sm text-muted-foreground">
+              20 de abril de 2026
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   </section>
 );
