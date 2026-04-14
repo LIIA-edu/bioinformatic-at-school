@@ -1,6 +1,5 @@
 import { FileText, Code, Database, BookOpen, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import materialsImg from "@/assets/materials-illustration.png";
 
 // Easy to update — just add/remove items here
 const materials = [
@@ -54,14 +53,6 @@ const MateriaisSection = () => (
             </Button>
           </div>
         ))}
-      </div>
-
-      <div className="mt-12 flex justify-center">
-        <img
-          src={materialsImg}
-          alt="Educação digital e aprendizagem online"
-          className="w-full max-w-sm"
-        />
       </div>
     </div>
   </section>
