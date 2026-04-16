@@ -5,22 +5,26 @@ const modules = [
   {
     number: 1,
     title: "Fundamentos de Bioinformática",
-    description: "Conceitos introdutórios e história da bioinformática aplicada à educação.",
+    description:
+      "Conceitos introdutórios e história da bioinformática aplicada à educação.",
   },
   {
     number: 2,
     title: "Bases de Dados Biológicos",
-    description: "Exploração de bancos de dados públicos como NCBI, UniProt e PDB.",
+    description:
+      "Exploração de bancos de dados públicos como NCBI, UniProt e PDB.",
   },
   {
     number: 3,
     title: "Análise de Sequências",
-    description: "Alinhamento, comparação e interpretação de sequências de DNA e proteínas.",
+    description:
+      "Alinhamento, comparação e interpretação de sequências de DNA e proteínas.",
   },
   {
     number: 4,
     title: "Ferramentas Computacionais no Ensino",
-    description: "Uso pedagógico de ferramentas gratuitas para atividades em sala de aula.",
+    description:
+      "Uso pedagógico de ferramentas gratuitas para atividades em sala de aula.",
   },
 ];
 
@@ -57,9 +61,12 @@ const EstruturaSection = () => (
       </div>
 
       {/* Info bar */}
-      <div className="mt-10 grid gap-4 rounded-xl border border-border bg-muted/50 p-6 sm:grid-cols-3">
+      <div className="mt-10 grid gap-4 rounded-xl border border-border bg-muted/50 p-6 sm:grid-cols-3 sm:place-items-center">
         {infoItems.map((item) => (
-          <div key={item.label} className="flex items-center gap-3">
+          <div
+            key={item.label}
+            className="mx-auto flex items-center justify-center gap-3"
+          >
             <item.icon className="h-5 w-5 text-primary" />
             <div>
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
